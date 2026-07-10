@@ -1,0 +1,60 @@
+---
+const news = [
+  {
+    date: "2026.07.09",
+    title: "公式サイトを公開しました！",
+    category: "INFO",
+    url: "#",
+  },
+  {
+    date: "2026.07.08",
+    title: "一周年記念グッズ販売中！",
+    category: "GOODS",
+    url: "https://suzunetama222.booth.pm/items/7561703",
+  },
+  {
+    date: "2026.07.07",
+    title: "ガンダムSEED同時視聴配信！",
+    category: "LIVE",
+    url: "#",
+  },
+];
+---
+
+<section id="news" class="news">
+
+    <div class="section-header">
+
+        <span>NEWS</span>
+
+        <h2>お知らせ</h2>
+
+    </div>
+
+    <div class="news-list">
+
+        {
+            news.map((item) => (
+
+                <a
+                    href={item.url}
+                    target="_blank"
+                    class="news-card"
+                >
+
+                    <span class="category">
+                        {item.category}
+                    </span>
+
+                    <h3>{item.title}</h3>
+
+                    <time>{item.date}</time>
+
+                </a>
+
+            ))
+        }
+
+    </div>
+
+</section>

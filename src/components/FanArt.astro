@@ -1,0 +1,202 @@
+---
+const fanarts = [
+  {
+    type: "video",
+    src: "/videos/kokoru-1.mp4",
+    author: "ｺｺｰﾙさん",
+    x: "https://x.com/556yorvasch/status/1798078602946429238?s=20",
+    comment: "",
+  },
+  {
+    type: "video",
+    src: "/videos/kokoru-2.mp4",
+    author: "ｺｺｰﾙさん",
+    x: "https://x.com/556yorvasch/status/1807033154366284096?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/miotarou-1.jpg",
+    author: "みおたろうさん",
+    x: "https://x.com/papipupekosan/status/1812436831927197742?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/syuya-1.jpg",
+    author: "秋夜さん",
+    x: "https://x.com/konekoan_shuya/status/1813075908036862188?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/mirai-1.jpg",
+    author: "紡葉みらいたん",
+    x: "https://x.com/Tuguha_Mirai/status/1815160836157218922?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/eiji-1.jpg",
+    author: "蓮兎エイジくん",
+    x: "https://x.com/age_0112/status/1819715301745070223?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/koshiro-1.jpg",
+    author: "孤城小白ちゃん",
+    x: "https://x.com/Koshiro528/status/1828382960715997574?s=20",
+    comment: "",
+  },
+  {
+    type: "image",
+    src: "/images/fanart/kei-1.jpg",
+    author: "長三景ちゃん",
+    x: "https://x.com/kei_lento/status/1832130987922510154?s=20",
+    comment: "",
+  },
+];
+---
+
+<section id="fanart" class="fanart">
+
+  <div class="section-header">
+    <span>FAN ART</span>
+    <h2>いただいた宝物</h2>
+    <p>いつも素敵な作品をありがとうございます。</p>
+  </div>
+
+  <div class="masonry">
+
+    {
+      fanarts.map((item) => (
+        <article
+          class="fan-card"
+          data-type={item.type}
+          data-src={item.src}
+        >
+          <div class="media">
+
+            {
+              item.type === "video" ? (
+
+                <video
+                  src={item.src}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                />
+
+              ) : (
+
+                <img
+                  src={item.src}
+                  alt={item.author}
+                  loading="lazy"
+                />
+
+              )
+            }
+
+          </div>
+
+          <div class="card-body">
+
+            <h3>{item.author}</h3>
+
+            {item.comment && <p>{item.comment}</p>}
+
+            <a
+              href={item.x}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Xで見る →
+            </a>
+
+          </div>
+
+        </article>
+      ))
+    }
+
+  </div>
+
+</section>
+
+<div class="fanart-modal">
+
+  <button class="close">
+    ×
+  </button>
+
+  <div class="modal-content"></div>
+
+</div>
+
+<script is:inline>
+const modal = document.querySelector(".fanart-modal");
+const content = document.querySelector(".modal-content");
+const close = document.querySelector(".close");
+
+document.querySelectorAll(".fan-card").forEach(card => {
+
+  card.addEventListener("click", () => {
+
+    content.innerHTML = "";
+
+    const type = card.dataset.type;
+    const src = card.dataset.src;
+
+    if(type === "video"){
+
+      const video = document.createElement("video");
+
+      video.src = src;
+
+      video.controls = true;
+
+      video.autoplay = true;
+
+      video.loop = true;
+
+      content.appendChild(video);
+
+    }else{
+
+      const img = document.createElement("img");
+
+      img.src = src;
+
+      content.appendChild(img);
+
+    }
+
+    modal.classList.add("show");
+
+  });
+
+});
+
+close.addEventListener("click",()=>{
+
+modal.classList.remove("show");
+
+content.innerHTML="";
+
+});
+
+modal.addEventListener("click",(e)=>{
+
+if(e.target===modal){
+
+modal.classList.remove("show");
+
+content.innerHTML="";
+
+}
+
+});
+</script>

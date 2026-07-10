@@ -1,0 +1,129 @@
+.hero{
+
+    width:100%;
+
+    position:relative;
+
+    background:none;
+
+}
+
+.hero-image{
+
+    width:100%;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+}
+
+.hero-face{
+
+    width:min(1800px,100vw);
+
+    height:auto;
+
+    display:block;
+
+    margin-top:-170px;
+
+}
+
+.hero-text{
+
+    max-width:900px;
+
+    margin:40px auto 120px;
+
+    text-align:center;
+
+    padding:0 20px;
+
+}
+
+.hero-sub{
+
+    font-family:"Fredoka",sans-serif;
+
+    font-size:18px;
+
+    letter-spacing:8px;
+
+    color:#63d4f0;
+
+}
+
+.hero-title{
+
+    margin-top:15px;
+
+    font-size:64px;
+
+    font-weight:700;
+
+    color:#314654;
+
+}
+
+.hero-copy{
+
+    margin-top:25px;
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    color:#4b6472;
+
+}
+
+.scroll{
+
+    margin-top:70px;
+
+    color:#63d4f0;
+
+    letter-spacing:4px;
+
+    animation:float 2s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    50%{
+
+        transform:translateY(10px);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .hero-face{
+
+        width:100vw;
+
+        margin-top:-60px;
+
+    }
+
+    .hero-title{
+
+        font-size:42px;
+
+    }
+
+    .hero-copy{
+
+        font-size:18px;
+
+    }
+
+}

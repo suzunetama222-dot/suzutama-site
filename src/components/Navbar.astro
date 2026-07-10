@@ -1,0 +1,71 @@
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a href="#" class="logo">
+      鈴音たま
+    </a>
+
+    <button
+      class="menu-button"
+      aria-label="メニュー"
+    >
+      ☰
+    </button>
+
+    <nav class="nav-menu">
+
+      <a href="#profile">PROFILE</a>
+
+      <a href="#movie">MOVIE</a>
+
+      <a href="#goods">GOODS</a>
+
+      <a href="#fanart">FAN ART</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<script is:inline>
+const button = document.querySelector(".menu-button");
+const menu = document.querySelector(".nav-menu");
+
+button?.addEventListener("click", () => {
+  menu?.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    menu?.classList.remove("open");
+  });
+});
+
+const sections = document.querySelectorAll("section[id]");
+const links = document.querySelectorAll(".nav-menu a");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      links.forEach((link) => {
+        link.classList.remove("active");
+
+        if (
+          link.getAttribute("href") === "#" + entry.target.id
+        ) {
+          link.classList.add("active");
+        }
+      });
+    });
+  },
+  {
+    threshold: 0.4,
+  }
+);
+
+sections.forEach((section) => observer.observe(section));
+</script>

@@ -1,0 +1,77 @@
+---
+const movies = [
+  {
+    category: "歌ってみた",
+    title: "Coming Soon",
+    thumbnail: "/images/movie/comingsoon.jpg",
+    url: "https://www.youtube.com/@YOUR_CHANNEL"
+  },
+  {
+    category: "ゲーム",
+    title: "Coming Soon",
+    thumbnail: "/images/movie/comingsoon.jpg",
+    url: "https://www.youtube.com/@YOUR_CHANNEL"
+  },
+  {
+    category: "雑談",
+    title: "Coming Soon",
+    thumbnail: "/images/movie/comingsoon.jpg",
+    url: "https://www.youtube.com/@YOUR_CHANNEL"
+  }
+];
+---
+
+<section id="movie" class="movie">
+
+    <div class="section-header">
+
+        <span>MOVIE</span>
+
+        <h2>おすすめ動画</h2>
+
+        <p>ぜひ見ていってください。</p>
+
+    </div>
+
+    <div class="movie-grid">
+
+        {
+            movies.map((movie) => (
+
+                <a
+                    href={movie.url}
+                    target="_blank"
+                    class="movie-card"
+                >
+
+                    <div class="thumb">
+
+                        <img
+                            src={movie.thumbnail}
+                            alt={movie.title}
+                        />
+
+                        <div class="play">
+
+                            ▶
+
+                        </div>
+
+                    </div>
+
+                    <div class="movie-body">
+
+                        <span>{movie.category}</span>
+
+                        <h3>{movie.title}</h3>
+
+                    </div>
+
+                </a>
+
+            ))
+        }
+
+    </div>
+
+</section>

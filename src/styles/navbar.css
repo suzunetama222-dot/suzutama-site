@@ -1,0 +1,281 @@
+/* ======================================
+   NAVBAR
+====================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 32px));
+  z-index: 999;
+
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 999px;
+
+  box-shadow:
+    0 10px 35px rgba(87,173,220,.12),
+    inset 0 1px 0 rgba(255,255,255,.75);
+
+  transition: .35s;
+}
+
+.nav-container{
+
+  height:72px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:0 32px;
+
+}
+
+/* =====================
+   Logo
+===================== */
+
+.logo{
+
+  text-decoration:none;
+
+  font-family:"Fredoka",sans-serif;
+
+  font-size:1.7rem;
+
+  font-weight:700;
+
+  color:#4f91b7;
+
+  transition:.3s;
+
+}
+
+.logo:hover{
+
+transform:scale(1.04);
+
+}
+
+/* =====================
+   Menu
+===================== */
+
+.nav-menu{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+}
+
+.nav-menu a{
+
+text-decoration:none;
+
+font-family:"Fredoka",sans-serif;
+
+font-size:.95rem;
+
+font-weight:600;
+
+letter-spacing:1px;
+
+padding:12px 20px;
+
+border-radius:999px;
+
+color:#5f88a4;
+
+transition:.25s;
+
+}
+
+.nav-menu a:hover{
+
+background:rgba(203,239,255,.8);
+
+color:#4a8db4;
+
+}
+
+.nav-menu a.active{
+
+background:linear-gradient(
+135deg,
+#bcecff,
+#dff7ff
+);
+
+color:#4589b3;
+
+box-shadow:
+0 8px 20px rgba(105,184,230,.25);
+
+}
+
+/* =====================
+   Button
+===================== */
+
+.menu-button{
+
+display:none;
+
+width:50px;
+
+height:50px;
+
+border:none;
+
+border-radius:50%;
+
+background:#e9f8ff;
+
+font-size:1.3rem;
+
+cursor:pointer;
+
+color:#4b90b6;
+
+transition:.25s;
+
+}
+
+.menu-button:hover{
+
+transform:rotate(90deg);
+
+}
+
+/* =====================
+   Mobile
+===================== */
+
+@media(max-width:900px){
+
+.nav-container{
+
+padding:0 18px;
+
+height:66px;
+
+}
+
+.logo{
+
+font-size:1.45rem;
+
+}
+
+.menu-button{
+
+display:block;
+
+}
+
+.nav-menu{
+
+position:absolute;
+
+top:82px;
+
+left:0;
+
+right:0;
+
+margin:auto;
+
+width:min(94%,420px);
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+padding:18px;
+
+background:rgba(255,255,255,.82);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border-radius:28px;
+
+box-shadow:
+0 20px 45px rgba(74,148,191,.15);
+
+opacity:0;
+
+pointer-events:none;
+
+transform:translateY(-12px);
+
+transition:.3s;
+
+}
+
+.nav-menu.open{
+
+opacity:1;
+
+pointer-events:auto;
+
+transform:translateY(0);
+
+}
+
+.nav-menu a{
+
+width:100%;
+
+text-align:center;
+
+padding:14px;
+
+}
+
+}
+
+/* =====================
+   Small Mobile
+===================== */
+
+@media(max-width:500px){
+
+.navbar{
+
+top:10px;
+
+width:calc(100% - 18px);
+
+}
+
+.logo{
+
+font-size:1.25rem;
+
+}
+
+.nav-container{
+
+height:60px;
+
+}
+
+}

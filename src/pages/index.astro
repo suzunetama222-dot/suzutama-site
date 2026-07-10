@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import "../styles/navbar.css";
+import "../styles/hero.css";
+import "../styles/profile.css";
+import "../styles/fanart.css";
+import "../styles/movie.css";
+import "../styles/goods.css";
+import "../styles/footer.css";
+import "../styles/news.css";
+
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Profile from "../components/Profile.astro";
+import FanArt from "../components/FanArt.astro";
+import Goods from "../components/Goods.astro";
+import Movie from "../components/Movie.astro";
+import Footer from "../components/Footer.astro";
+import News from "../components/News.astro";
+
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>鈴音たま Official Website</title>
+
+  <meta
+    name="description"
+    content="鈴音たま Official Website"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+</head>
+
+<body>
+
+  <Navbar />
+
+  <main>
+
+    <Hero />
+
+    <News />
+
+    <Profile />
+
+    <Movie />
+
+    <Goods />
+
+    <FanArt />
+
+  </main>
+
+</body>
+
+</html>
