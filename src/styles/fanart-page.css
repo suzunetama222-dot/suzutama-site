@@ -1,0 +1,692 @@
+
+
+.fanart-page{
+    max-width:1400px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+.fanart-page h1{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+.fanart-grid{
+    column-count:4;
+    column-gap:20px;
+}
+
+.fanart-card{
+    break-inside:avoid;
+    margin-bottom:20px;
+    cursor:pointer;
+}
+
+.fanart-card img,
+.fanart-card video{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:24px;
+    transition:.25s;
+}
+
+.fanart-card:hover img,
+.fanart-card:hover video{
+    transform:scale(1.02);
+}
+
+@media(max-width:1200px){
+
+    .fanart-grid{
+        column-count:3;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .fanart-grid{
+        column-count:2;
+    }
+
+    .fanart-page{
+        padding:40px 15px;
+    }
+
+    .fanart-page h1{
+        font-size:30px;
+        margin-bottom:30px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .fanart-grid{
+        column-count:1;
+    }
+
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    z-index:9999;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+    position:relative;
+    width:min(100%,1000px);
+    max-height:90vh;
+    overflow:auto;
+    background:#fff;
+    border-radius:24px;
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+#modalMedia{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    z-index:1;
+}
+
+#modalViewer{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#modalViewer img,
+#modalViewer video{
+    max-width:100%;
+    max-height:70vh;
+    display:block;
+    border-radius:18px;
+}
+.modal-info{
+    margin-top:20px;
+    text-align:center;
+}
+
+#modalComment{
+    margin-bottom:15px;
+    font-size:16px;
+    line-height:1.8;
+}
+
+#modalLink{
+    display:inline-block;
+    background:#4da3ff;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 28px;
+    border-radius:999px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+#modalLink:hover{
+    transform:translateY(-2px);
+}
+
+.close-button{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.95);
+    color:#222;
+    font-size:30px;
+    cursor:pointer;
+    z-index:999999;
+    box-shadow:0 4px 15px rgba(0,0,0,.25);
+}
+
+.close-button:hover{
+    transform:scale(1.08);
+}
+
+@media(max-width:768px){
+
+    .modal{
+        padding:15px;
+    }
+
+    .modal-content{
+        padding:15px;
+    }
+
+    .close-button{
+        width:40px;
+        height:40px;
+        font-size:24px;
+    }
+
+    .close-button{
+    top:12px;
+    right:12px;
+    width:44px;
+    height:44px;
+    font-size:24px;
+}
+
+}
+
+.fanart-card img,
+.fanart-card video{
+    pointer-events:none;
+}
+
+.nav-button{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    width:56px;
+    height:56px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.95);
+    color:#222;
+    font-size:34px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);
+    z-index:999998;
+    transition:.2s;
+}
+
+.nav-button:hover{
+    transform:translateY(-50%) scale(1.08);
+}
+
+.left{
+    left:16px;
+}
+
+.right{
+    right:16px;
+}
+@media(max-width:768px){
+
+    .nav-button{
+        width:46px;
+        height:46px;
+        font-size:24px;
+    }
+
+    .left{
+        left:10px;
+    }
+
+    .right{
+        right:10px;
+    }
+
+    .nav-button{
+    width:44px;
+    height:44px;
+    font-size:24px;
+}
+
+.left{
+    left:8px;
+}
+
+.right{
+    right:8px;
+}
+
+}
+
+.pagination{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin:60px 0 20px;
+    flex-wrap:wrap;
+}
+
+.page-button,
+.page-number{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    min-width:46px;
+    height:46px;
+    padding:0 18px;
+    border-radius:999px;
+    background:#fff;
+    color:#333;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.page-button:hover,
+.page-number:hover{
+    transform:translateY(-2px);
+}
+
+.page-number.active{
+    background:#6fc8ff;
+    color:#fff;
+}
+
+.back-home{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 28px;
+
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+
+    background:linear-gradient(135deg,#47cfff,#1e88ff);
+    border:none;
+    border-radius:999px;
+
+    box-shadow:0 8px 20px rgba(30,136,255,.35);
+
+    transition:.25s;
+}
+
+.back-home:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(30,136,255,.5);
+}
+
+.secret-room{
+    margin-top:60px;
+    text-align:center;
+}
+
+
+
+/* ==========================
+   隠しページ入口
+========================== */
+
+.secret-room{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:12px;
+    margin-top:60px;
+}
+
+.secret-sd{
+    width:220px;
+}
+
+.secret-mendako{
+    width:55px;
+}
+
+.secret-room a{
+    display:flex;
+    align-items:flex-end;
+    text-decoration:none;
+}
+
+.secret-link{
+    display:flex;
+    align-items:flex-end;
+    cursor:default;
+}
+
+.secret-link img{
+    cursor:default;
+}
+
+.secret-link,
+.secret-link img{
+    cursor:default !important;
+}
+
+
+
+/* ==========================
+   隠しページ入口（スマホ）
+========================== */
+
+@media (max-width: 768px){
+
+    .secret-room{
+        gap:4px;
+        flex-wrap:nowrap;
+        justify-content:center;
+        overflow:hidden;
+    }
+
+    .secret-sd{
+        width:120px;
+        flex-shrink:0;
+    }
+
+    .secret-mendako{
+        width:28px;
+        flex-shrink:0;
+    }
+
+}
+
+/* =========================
+   FanArt一覧
+========================= */
+
+body.fanart-page {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #e8fbff 35%,
+        #d5f6ff 70%,
+        #ffffff 100%
+    ) !important;
+}
+
+
+/* =========================
+   秘密のお部屋
+========================= */
+
+body.mendako-page {
+    background: linear-gradient(
+        180deg,
+        #8fd8ee 0%,
+        #4f8eb5 40%,
+        #2d4f73 75%,
+        #17243f 100%
+    ) !important;
+
+    color: #ffffff;
+}
+
+/* ======================================
+   秘密のお部屋クイズ
+====================================== */
+
+.secret-quiz {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(10, 25, 45, .65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .25s;
+
+    z-index: 999999;
+}
+
+.secret-quiz.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ---------- ボックス ---------- */
+
+.secret-quiz-box {
+    position: relative;
+
+    width: min(500px, 100%);
+
+    padding: 45px 35px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, .94);
+
+    border: 1px solid rgba(255, 255, 255, .8);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 70px rgba(20, 70, 110, .3);
+
+    transform: translateY(15px);
+    transition: transform .25s;
+}
+
+.secret-quiz.show .secret-quiz-box {
+    transform: translateY(0);
+}
+
+
+/* ---------- 鍵 ---------- */
+
+.secret-quiz-lock {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+
+/* ---------- タイトル ---------- */
+
+.secret-quiz-box h2 {
+    margin: 0 0 25px;
+
+    color: #4f8fb6;
+
+    font-size: 1.8rem;
+
+    font-family: "Fredoka", "Zen Maru Gothic", sans-serif;
+}
+
+
+/* ---------- 質問 ---------- */
+
+.secret-quiz-question {
+    margin: 0 0 25px;
+
+    color: #526b7c;
+
+    font-size: 1rem;
+
+    line-height: 1.9;
+}
+
+
+/* ---------- 入力欄 ---------- */
+
+.secret-quiz-input {
+    box-sizing: border-box;
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 18px;
+
+    border: 1px solid #b9ddeb;
+
+    border-radius: 999px;
+
+    outline: none;
+
+    background: #f7fdff;
+
+    color: #405b6d;
+
+    font-size: 1rem;
+
+    text-align: center;
+
+    font-family: inherit;
+
+    transition: .2s;
+}
+
+.secret-quiz-input:focus {
+    border-color: #6fc8ff;
+
+    box-shadow:
+        0 0 0 4px rgba(111, 200, 255, .15);
+}
+
+
+/* ---------- 答えるボタン ---------- */
+
+.secret-quiz-button {
+    width: 100%;
+
+    height: 52px;
+
+    margin-top: 14px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        135deg,
+        #47cfff,
+        #1e88ff
+    );
+
+    color: #fff;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(30, 136, 255, .25);
+
+    transition: .2s;
+}
+
+.secret-quiz-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(30, 136, 255, .35);
+}
+
+.secret-quiz-button:disabled {
+    opacity: .6;
+    cursor: default;
+    transform: none;
+}
+
+
+/* ---------- 結果 ---------- */
+
+.secret-quiz-result {
+    min-height: 24px;
+
+    margin: 15px 0 0;
+
+    font-size: .9rem;
+
+    font-weight: 700;
+}
+
+.secret-quiz-result.correct {
+    color: #3d9b72;
+}
+
+.secret-quiz-result.wrong {
+    color: #d97979;
+}
+
+
+/* ---------- 閉じるボタン ---------- */
+
+.secret-quiz-close {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(220, 240, 248, .8);
+
+    color: #5b8fb2;
+
+    font-size: 1.5rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.secret-quiz-close:hover {
+    transform: rotate(90deg);
+
+    background: #dff6ff;
+}
+
+
+/* ---------- スマホ ---------- */
+
+@media (max-width: 600px) {
+
+    .secret-quiz {
+        padding: 15px;
+    }
+
+    .secret-quiz-box {
+        padding: 40px 22px 25px;
+
+        border-radius: 24px;
+    }
+
+    .secret-quiz-lock {
+        font-size: 2.2rem;
+    }
+
+    .secret-quiz-box h2 {
+        font-size: 1.5rem;
+    }
+
+    .secret-quiz-question {
+        font-size: .9rem;
+    }
+
+}

@@ -1,60 +1,66 @@
 ---
 const news = [
   {
+    date: "2026.07.10",
+    title: "公式サイト公開",
+    text: "鈴音たま公式サイトを公開しました！",
+    link: "#",
+  },
+  {
     date: "2026.07.09",
-    title: "公式サイトを公開しました！",
-    category: "INFO",
-    url: "#",
+    title: "ガンダムSEED同時視聴",
+    text: "毎週土曜日15:00から配信予定！",
+    link: "#",
   },
   {
     date: "2026.07.08",
-    title: "一周年記念グッズ販売中！",
-    category: "GOODS",
-    url: "https://suzunetama222.booth.pm/items/7561703",
-  },
-  {
-    date: "2026.07.07",
-    title: "ガンダムSEED同時視聴配信！",
-    category: "LIVE",
-    url: "#",
+    title: "一周年グッズ販売中",
+    text: "BOOTHにて販売中です！",
+    link: "https://suzunetama222.booth.pm/items/7561703",
   },
 ];
 ---
 
-<section id="news" class="news">
+<section class="news" id="news">
 
-    <div class="section-header">
+  <div class="section-header">
+    <span>NEWS</span>
+    <h2>おしらせ</h2>
+    <p>最新情報はこちらから。</p>
+  </div>
 
-        <span>NEWS</span>
+  <div class="news-list">
 
-        <h2>お知らせ</h2>
+    {
+      news.map((item) => (
 
-    </div>
+        <a
+          href={item.link}
+          class="news-card"
+          target={item.link !== "#" ? "_blank" : undefined}
+        >
 
-    <div class="news-list">
+          <div class="news-date">
+            {item.date}
+          </div>
 
-        {
-            news.map((item) => (
+          <div class="news-content">
 
-                <a
-                    href={item.url}
-                    target="_blank"
-                    class="news-card"
-                >
+            <h3>{item.title}</h3>
 
-                    <span class="category">
-                        {item.category}
-                    </span>
+            <p>{item.text}</p>
 
-                    <h3>{item.title}</h3>
+          </div>
 
-                    <time>{item.date}</time>
+          <div class="news-arrow">
+            →
+          </div>
 
-                </a>
+        </a>
 
-            ))
-        }
+      ))
+    }
 
-    </div>
+  </div>
 
 </section>

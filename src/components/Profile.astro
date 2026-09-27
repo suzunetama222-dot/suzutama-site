@@ -1,4 +1,27 @@
 ---
+const visuals = [
+
+  {
+  id: "current",
+  image: "/images/profile/current-kv.png",
+  icon: "/images/profile/icons/current.png",
+},
+  {
+    id: "anniversary",
+    image: "/images/profile/anniversary-kv.png",
+    icon: "/images/profile/icons/anniversary.png",
+  },
+  {
+    id: "short",
+    image: "/images/profile/short-kv.png",
+    icon: "/images/profile/icons/short.png",
+  },
+  {
+    id: "classic",
+    image: "/images/profile/classic-kv.png",
+    icon: "/images/profile/icons/classic.png",
+  },
+];
 ---
 
 <section id="profile" class="profile">
@@ -11,14 +34,27 @@
   <div class="profile-card">
 
     <div class="left">
+    
+<div class="stand-wrap">
+  <img
+    id="standing-image"
+    src="/images/profile/standing.png"
+    alt="鈴音たま立ち絵"
+    class="standing"
+  />
+</div>
 
-      <div class="stand-wrap">
-        <img
-          src="/images/standing.png"
-          alt="鈴音たま立ち絵"
-          class="standing"
-        />
-      </div>
+<div class="visual-icons">
+  {visuals.map((item, index) => (
+    <button
+      class={`visual-icon ${index === 0 ? "active" : ""}`}
+      data-image={item.image}
+      type="button"
+    >
+      <img src={item.icon} alt={item.id} />
+    </button>
+  ))}
+</div>
 
     </div>
 
@@ -40,36 +76,99 @@
       <div class="glass">
 
         <p>
-
           今日もゆるく生きることを目標に活動中。
-
         </p>
 
         <p>
-
           雑談・ゲーム・歌を中心に、
           疲れた人がふらっと遊びに来られる
           お昼の居場所を目指しています。
-
         </p>
 
         <p>
-
           「ちょっと休憩しようかな」
           そんな時に会いに来てもらえたら嬉しいです。
-
         </p>
 
-      </div>
+        <img
+          src="/images/chibi.png"
+          alt="デフォルメ"
+          class="chibi"
+        />
 
-      <img
-        src="/images/chibi.png"
-        alt="デフォルメ"
-        class="chibi"
-      />
+  <div class="profile-tags">
 
+  <h3>🏷 HASHTAG</h3>
+
+  <p class="profile-tags-text">
+    応援や投稿の際にご自由にご利用ください♪
+  </p>
+
+  <div class="profile-tag-grid">
+
+    <div class="profile-tag-card">
+      <h4>総合</h4>
+      <span>#鈴音たま</span>
+      <p>応援・感想などはこちら</p>
+    </div>
+
+    <div class="profile-tag-card">
+      <h4>配信</h4>
+      <span>#すずたまらいぶ</span>
+      <p>配信中の実況・感想はこちら</p>
+    </div>
+
+    <div class="profile-tag-card">
+      <h4>ファンアート</h4>
+      <span>#鈴猫展</span>
+      <p>イラスト・作品の投稿はこちら</p>
+    </div>
+
+    <div class="profile-tag-card">
+      <h4>見てみて</h4>
+      <span>#たまさんみてみて</span>
+      <p>たまさんに見てほしい投稿はこちら</p>
+    </div>
+
+    <div class="profile-tag-card">
+      <h4>ご飯</h4>
+      <span>#すずたまめし</span>
+      <p>ご飯や飯テロの投稿はこちら</p>
     </div>
 
   </div>
 
+</div>
+
+
+  </div> <!-- glass -->
+</div> <!-- right -->
+</div> <!-- profile-card -->
+
 </section>
+
+<script is:inline>
+const image = document.getElementById("standing-image");
+const buttons = document.querySelectorAll(".visual-icon");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+
+    if (button.classList.contains("active")) return;
+
+    buttons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    image.classList.add("fade");
+
+    setTimeout(() => {
+      image.src = button.dataset.image;
+    }, 150);
+
+    setTimeout(() => {
+      image.classList.remove("fade");
+    }, 300);
+
+  });
+});
+</script>

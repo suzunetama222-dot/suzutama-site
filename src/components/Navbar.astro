@@ -1,11 +1,14 @@
 <header class="navbar">
 
   <div class="nav-container">
-
-    <a href="#" class="logo">
-      鈴音たま
-    </a>
-
+  
+<a href="/" class="logo">
+  <img
+    src="/images/logo.png"
+    alt="鈴音たま"
+    style="display:block !important; width:125px !important; height:auto !important;"
+  />
+</a>
     <button
       class="menu-button"
       aria-label="メニュー"
@@ -15,13 +18,19 @@
 
     <nav class="nav-menu">
 
-      <a href="#profile">PROFILE</a>
+      <a href="/#profile">PROFILE</a>
 
-      <a href="#movie">MOVIE</a>
+      <a href="/#movie">MOVIE</a>
 
-      <a href="#goods">GOODS</a>
+      <a href="/#goods">GOODS</a>
 
-      <a href="#fanart">FAN ART</a>
+      <a href="/#fanart">FAN ART</a>
+
+      <a href="/#contact">CONTACT</a>
+
+      <a href="/#links">LINKS</a>
+
+      <a href="/guideline">GUIDELINE</a>
 
     </nav>
 
@@ -43,29 +52,34 @@ document.querySelectorAll(".nav-menu a").forEach((link) => {
   });
 });
 
-const sections = document.querySelectorAll("section[id]");
-const links = document.querySelectorAll(".nav-menu a");
+// トップページだけ現在位置を判定
+if (window.location.pathname === "/") {
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
+  const sections = document.querySelectorAll("section[id]");
+  const links = document.querySelectorAll('.nav-menu a[href^="/#"]');
 
-      links.forEach((link) => {
-        link.classList.remove("active");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
 
-        if (
-          link.getAttribute("href") === "#" + entry.target.id
-        ) {
-          link.classList.add("active");
-        }
+        links.forEach((link) => {
+          link.classList.remove("active");
+
+          if (
+            link.getAttribute("href") === "/#" + entry.target.id
+          ) {
+            link.classList.add("active");
+          }
+        });
       });
-    });
-  },
-  {
-    threshold: 0.4,
-  }
-);
+    },
+    {
+      threshold: 0.4,
+    }
+  );
 
-sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => observer.observe(section));
+
+}
 </script>

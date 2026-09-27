@@ -38,14 +38,17 @@ background:none;
 
 /* ---------- Masonry ---------- */
 
+
 .masonry {
   max-width: 1600px;
-
   margin: 0 auto;
-
   column-count: 5;
-
   column-gap: 18px;
+}
+
+.fan-card {
+  break-inside: avoid;
+  margin-bottom: 18px;
 }
 
 @media (max-width:1400px) {
@@ -61,39 +64,23 @@ background:none;
 }
 
 @media (max-width:900px) {
+
   .masonry {
     column-count: 2;
-  }
-}
-
-@media (max-width:900px) {
-
-  .masonry{
-
-    column-count:5;
-
-    column-gap:8px;
-
+    column-gap: 8px;
   }
 
-  .fan-card{
-
-    margin-bottom:8px;
-
-    border-radius:12px;
-
+  .fan-card {
+    margin-bottom: 8px;
+    border-radius: 12px;
   }
 
-  .card-body{
-
-    display:none;
-
+  .card-body {
+    display: none;
   }
 
-  .fanart{
-
-    padding:70px 10px;
-
+  .fanart {
+    padding: 70px 10px;
   }
 
 }
@@ -299,15 +286,15 @@ display:block;
 
 .close{
 
-position:absolute;
+position:fixed;
 
-top:25px;
+top:max(16px, env(safe-area-inset-top));
 
-right:30px;
+right:max(16px, env(safe-area-inset-right));
 
-width:54px;
+width:56px;
 
-height:54px;
+height:56px;
 
 border:none;
 
@@ -317,11 +304,13 @@ font-size:2rem;
 
 cursor:pointer;
 
-background:rgba(255,255,255,.9);
+background:rgba(255,255,255,.95);
 
 color:#5b8fb2;
 
 transition:.3s;
+
+z-index:100000;
 
 }
 
@@ -332,3 +321,166 @@ transform:rotate(90deg);
 background:white;
 
 }
+
+.media img{
+
+display:block;
+width:100%;
+height:auto;
+
+-webkit-transform:translateZ(0);
+transform:translateZ(0);
+
+}
+
+@media (max-width:900px){
+
+  .modal-content{
+
+    position:relative;
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+  }
+
+  .modal-info{
+
+    position:static;
+
+    margin-top:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:16px;
+
+    text-align:center;
+
+  }
+
+  .modal-info h3{
+
+    margin:0;
+
+    color:#fff;
+
+    font-size:1.3rem;
+
+    font-family:"Zen Maru Gothic",sans-serif;
+
+    font-weight:700;
+
+    writing-mode:horizontal-tb;
+
+    text-orientation:mixed;
+
+    text-shadow:0 2px 8px rgba(0,0,0,.8);
+
+  }
+
+  .modal-info p{
+
+    display:none;
+
+  }
+
+  .modal-info a{
+
+    position:static;
+
+    display:inline-block;
+
+    padding:10px 20px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+  }
+
+}
+
+.modal-info a:hover{
+
+  opacity:.85;
+
+}
+
+@media (max-width:900px){
+
+.close{
+
+top:12px;
+
+right:12px;
+
+width:60px;
+
+height:60px;
+
+font-size:2.2rem;
+
+}
+
+}
+
+.more-button-wrap{
+    text-align:center;
+    margin-top:50px;
+}
+
+@media (max-width: 900px) {
+  .fan-card {
+    position: relative;
+    z-index: 1;
+  }
+
+  .more-button-wrap {
+    position: relative;
+    z-index: 10;
+    clear: both;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .more-button-wrap {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .more-button-wrap .booth-button {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+}
+

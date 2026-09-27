@@ -1,77 +1,145 @@
 ---
 const movies = [
   {
-    category: "歌ってみた",
-    title: "Coming Soon",
-    thumbnail: "/images/movie/comingsoon.jpg",
-    url: "https://www.youtube.com/@YOUR_CHANNEL"
+    category: "オリジナル曲",
+    title: "【オリジナル曲】Deep blue sky",
+    thumbnail: "https://i.ytimg.com/vi/UwXr4QxlgJU/maxresdefault.jpg",
+    videoId: "UwXr4QxlgJU"
   },
   {
-    category: "ゲーム",
-    title: "Coming Soon",
-    thumbnail: "/images/movie/comingsoon.jpg",
-    url: "https://www.youtube.com/@YOUR_CHANNEL"
+    category: "自己紹介",
+    title: "【自己紹介】PONな猫ちゃんでも推してくれる？",
+    thumbnail: "https://i.ytimg.com/vi/00BT7i_Q77w/maxresdefault.jpg",
+    videoId: "00BT7i_Q77w"
   },
   {
     category: "雑談",
-    title: "Coming Soon",
-    thumbnail: "/images/movie/comingsoon.jpg",
-    url: "https://www.youtube.com/@YOUR_CHANNEL"
+    title: "【参加型】コメントが全部スパチャ！？な雑談！",
+    thumbnail: "https://i.ytimg.com/vi/CH2w7yTGglc/maxresdefault.jpg",
+    videoId: "CH2w7yTGglc"
   }
 ];
 ---
 
 <section id="movie" class="movie">
 
-    <div class="section-header">
+  <div class="section-header">
+    <span>MOVIE</span>
+    <h2>おすすめ動画</h2>
+    <p>ぜひ見ていってください。</p>
+  </div>
 
-        <span>MOVIE</span>
+  <div class="movie-grid">
 
-        <h2>おすすめ動画</h2>
+    {movies.map((movie) => (
 
-        <p>ぜひ見ていってください。</p>
+      <button
+        class="movie-card movie-open"
+        data-video={movie.videoId}
+        type="button"
+      >
 
-    </div>
+        <div class="thumb">
 
-    <div class="movie-grid">
+          <img
+            src={movie.thumbnail}
+            alt={movie.title}
+          />
 
-        {
-            movies.map((movie) => (
+          <div class="play">
+            ▶
+          </div>
 
-                <a
-                    href={movie.url}
-                    target="_blank"
-                    class="movie-card"
-                >
+        </div>
 
-                    <div class="thumb">
+        <div class="movie-body">
 
-                        <img
-                            src={movie.thumbnail}
-                            alt={movie.title}
-                        />
+          <span>{movie.category}</span>
 
-                        <div class="play">
+          <h3>{movie.title}</h3>
 
-                            ▶
+        </div>
 
-                        </div>
+      </button>
 
-                    </div>
+    ))}
 
-                    <div class="movie-body">
-
-                        <span>{movie.category}</span>
-
-                        <h3>{movie.title}</h3>
-
-                    </div>
-
-                </a>
-
-            ))
-        }
-
-    </div>
+  </div>
 
 </section>
+
+<div id="movie-modal" class="movie-modal">
+
+  <div class="movie-overlay"></div>
+
+  <div class="movie-window">
+
+    <button
+      id="movie-close"
+      class="movie-close"
+      type="button"
+    >
+      ×
+    </button>
+
+    <iframe
+      id="movie-player"
+      src=""
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      loading="lazy"
+    ></iframe>
+
+  </div>
+
+</div>
+
+<script is:inline>
+
+const movieModal = document.getElementById("movie-modal");
+const moviePlayer = document.getElementById("movie-player");
+const movieCloseBtn = document.getElementById("movie-close");
+
+document.querySelectorAll(".movie-open").forEach(card=>{
+
+  card.addEventListener("click",()=>{
+
+    const id = card.dataset.video;
+
+    moviePlayer.src =
+      `https://www.youtube.com/embed/${id}?autoplay=1`;
+
+    movieModal.classList.add("show");
+
+    document.body.style.overflow="hidden";
+
+  });
+
+});
+
+function closeMovie(){
+
+ movieModal.classList.remove("show");
+
+  moviePlayer.src="";
+
+  document.body.style.overflow="";
+
+}
+
+movieCloseBtn.addEventListener("click", closeMovie);
+
+movieModal.querySelector(".movie-overlay")
+.addEventListener("click", closeMovie);
+
+document.addEventListener("keydown",e=>{
+
+  if(e.key==="Escape"){
+
+    closeMovie();
+
+  }
+
+});
+
+</script>

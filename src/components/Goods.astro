@@ -1,11 +1,20 @@
 ---
-const featured = {
-  title: "💙 一周年記念グッズ 💙",
-  description:
-    "アクリルプレート・缶バッジ・コンプリートセットなど販売中！",
-  image: "/images/goods/1st-anniversary.jpg",
-  url: "https://suzunetama222.booth.pm/items/7561703"
-};
+const featured = [
+  {
+    title: "💙 一周年記念グッズ 💙",
+    description:
+      "アクリルプレート・缶バッジ・コンプリートセットなど販売中！",
+    image: "/images/goods/1st-anniversary.jpg",
+    url: "https://suzunetama222.booth.pm/items/7561703",
+  },
+  {
+    title: "🤍 登録者数3333人達成記念グッズ 🤍",
+    description:
+      "アクリルスタンド・缶バッジを販売中！数量限定です✨",
+    image: "/images/goods/3333-anniversary.jpg",
+    url: "https://suzunetama222.booth.pm/items/8641378",
+  },
+];
 ---
 
 <section id="goods" class="goods">
@@ -16,39 +25,45 @@ const featured = {
     <p>BOOTHで販売中です。</p>
   </div>
 
-  <a
-    class="featured-goods"
-    href={featured.url}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <div class="featured-grid">
 
-    <div class="featured-image">
+    {featured.map((item) => (
 
-      <img
-        src={featured.image}
-        alt={featured.title}
-      />
+      <a
+        class="featured-goods"
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
 
-    </div>
+        <div class="featured-image">
+          <img
+            src={item.image}
+            alt={item.title}
+          />
+        </div>
 
-    <div class="featured-body">
+        <div class="featured-body">
 
-      <span class="badge">
-        PICK UP
-      </span>
+          <span class="badge">
+            PICK UP
+          </span>
 
-      <h3>{featured.title}</h3>
+          <h3>{item.title}</h3>
 
-      <p>{featured.description}</p>
+          <p>{item.description}</p>
 
-      <div class="goods-link">
-        商品ページを見る →
-      </div>
+          <div class="goods-link">
+            商品ページを見る →
+          </div>
 
-    </div>
+        </div>
 
-  </a>
+      </a>
+
+    ))}
+
+  </div>
 
   <a
     class="booth-button"

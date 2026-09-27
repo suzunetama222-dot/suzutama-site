@@ -1,0 +1,332 @@
+---
+import "../styles/fanart-page.css";
+import { secretFanarts } from "../data/fanarts-secret";
+
+console.log(secretFanarts);
+
+const itemsPerPage = 25;
+const page = Number(Astro.url.searchParams.get("page") ?? "1");
+
+const totalPages = Math.max(1, Math.ceil(secretFanarts.length / itemsPerPage));
+
+const currentPage = Math.min(Math.max(page, 1), totalPages);
+
+const start = (currentPage - 1) * itemsPerPage;
+const end = start + itemsPerPage;
+
+const currentItems = secretFanarts.slice(start, end);
+---
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>秘密のお部屋 | 鈴音たま</title>
+</head>
+
+<body class="mendako-page">
+
+<style is:global>
+html,
+body {
+    min-height: 100%;
+}
+
+html {
+    background: linear-gradient(
+        180deg,
+        #8fd8ee 0%,
+        #4f8eb5 40%,
+        #2d4f73 75%,
+        #17243f 100%
+    );
+}
+
+body.mendako-page {
+    background: transparent !important;
+    color: #ffffff;
+}
+</style>
+
+<section class="fanart-page">
+
+<h1>秘密のお部屋</h1>
+
+<div class="fanart-grid">
+
+{currentItems.map((item) => (
+
+<div
+class="fanart-card"
+data-type={item.type}
+data-src={item.src}
+data-link={item.x}
+data-comment={item.comment}
+>
+
+{item.type === "image" ? (
+
+<img
+    src={item.src}
+    alt="FanArt"
+    loading="eager"
+    decoding="sync"
+/>
+
+) : (
+
+<video
+  src={item.src}
+  muted
+  playsinline
+  preload="auto"
+  onloadedmetadata="this.currentTime = 0.01"
+></video>
+
+)}
+
+</div>
+
+))}
+
+</div>
+
+<div class="pagination">
+
+ {currentPage > 1 && (
+    <a href={`/mendako?page=${currentPage - 1}`} class="page-button">
+        ← 前へ
+    </a>
+)}
+
+{Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+    <a
+        href={`/mendako?page=${pageNum}`}
+        class={`page-number ${pageNum === currentPage ? "active" : ""}`}
+    >
+        {pageNum}
+    </a>
+))}
+
+{currentPage < totalPages && (
+    <a href={`/mendako?page=${currentPage + 1}`} class="page-button">
+        次へ →
+    </a>
+)}
+
+</div>
+
+<!-- TOPへ戻る -->
+<div class="back-home-wrap">
+  <a href="/" class="back-home">← TOPへ戻る</a>
+</div>
+
+</section>
+
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeModal" class="close-button">
+            ×
+        </button>
+
+     <div id="modalMedia">
+
+    <button id="prevButton" class="nav-button left">
+        ❮
+    </button>
+
+    <div id="modalViewer"></div>
+
+    <button id="nextButton" class="nav-button right">
+        ❯
+    </button>
+
+</div>
+
+        <div class="modal-info">
+
+            <p id="modalComment"></p>
+
+            <a
+                id="modalLink"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Xで見る →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script is:inline>
+
+const modal = document.getElementById("modal");
+const media = document.getElementById("modalViewer");
+const comment = document.getElementById("modalComment");
+const link = document.getElementById("modalLink");
+const close = document.getElementById("closeModal");
+
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+
+const cards = [...document.querySelectorAll(".fanart-card")];
+
+let currentIndex = 0;
+
+function openModal(index){
+
+    currentIndex = index;
+
+    const card = cards[index];
+
+    media.innerHTML = "";
+
+    const type = card.dataset.type;
+    const src = card.dataset.src;
+
+    if(type === "image"){
+
+        const img = document.createElement("img");
+        img.src = src;
+        media.appendChild(img);
+
+    }else{
+
+        const video = document.createElement("video");
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        media.appendChild(video);
+
+    }
+
+    comment.textContent = card.dataset.comment || "";
+
+    if(comment.textContent === ""){
+        comment.style.display = "none";
+    }else{
+        comment.style.display = "block";
+    }
+
+    link.href = card.dataset.link || "#";
+
+    modal.classList.add("show");
+
+}
+
+cards.forEach((card,index)=>{
+
+    card.addEventListener("click",()=>{
+
+        openModal(index);
+
+    });
+
+});
+
+function closeModal(){
+
+    const video = media.querySelector("video");
+
+    if(video){
+
+        video.pause();
+
+        video.currentTime = 0;
+
+    }
+
+    media.innerHTML = "";
+
+    modal.classList.remove("show");
+
+}
+
+close.addEventListener("click",closeModal);
+
+modal.addEventListener("click",(e)=>{
+
+    if(e.target===modal){
+
+        closeModal();
+
+    }
+
+});
+
+prevButton.addEventListener("click",(e)=>{
+
+    e.stopPropagation();
+
+    currentIndex--;
+
+    if(currentIndex<0){
+
+        currentIndex=cards.length-1;
+
+    }
+
+    openModal(currentIndex);
+
+});
+
+nextButton.addEventListener("click",(e)=>{
+
+    e.stopPropagation();
+
+    currentIndex++;
+
+    if(currentIndex>=cards.length){
+
+        currentIndex=0;
+
+    }
+
+    openModal(currentIndex);
+
+});
+
+document.addEventListener("keydown",(e)=>{
+
+    if(!modal.classList.contains("show")) return;
+
+    if(e.key==="Escape"){
+
+        closeModal();
+
+    }
+
+    if(e.key==="ArrowLeft"){
+
+        prevButton.click();
+
+    }
+
+    if(e.key==="ArrowRight"){
+
+        nextButton.click();
+
+    }
+
+});
+
+document.querySelectorAll(".fanart-card video").forEach(video => {
+    video.load();
+
+    video.addEventListener("loadeddata", () => {
+        video.currentTime = 0.01;
+    });
+});
+
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+---
+const links = [
+  {
+    name: "YouTube",
+    icon: "/images/icons/youtubeicon.png",
+    url: "https://youtube.com/@suzune_tama"
+  },
+  {
+    name: "X",
+    icon: "/images/icons/xicon.png",
+    url: "https://x.com/suzune_tama"
+  },
+  {
+    name: "X Sub",
+    icon: "/images/icons/xicon.png",
+    url: "https://x.com/susususuzune"
+  },
+  {
+    name: "BOOTH",
+    icon: "/images/icons/boothicon.png",
+    url: "https://suzunetama222.booth.pm/"
+  },
+  {
+    name: "raidori",
+    icon: "/images/icons/raidoriicon.png",
+    url: "https://raidori.com/@suzune_tama"
+  },
+  {
+    name: "mond",
+    icon: "/images/icons/mondicon.png",
+    url: "https://mond.how/suzune_tama"
+  },
+  {
+    name: "Wick",
+    icon: "/images/icons/wickicon.png",
+    url: "https://wick-sns.com/sns/profile/6fef8843-9f01-4ff7-88f9-5961ed913925"
+  },
+  {
+    name: "Gipt",
+    icon: "/images/icons/gipticon.png",
+    url: "https://gi-pt.com/main/wishlist/creator-view"
+  }
+];
+---
+
+<section id="links" class="links">
+
+  <div class="section-header">
+    <span>LINKS</span>
+    <h2>リンク集</h2>
+    <p>各種SNS・配信・応援はこちらから。</p>
+  </div>
+
+  <div class="links-grid">
+    {links.map((link) => (
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-card"
+      >
+        <img src={link.icon} alt="" class="link-icon" />
+        <span>{link.name}</span>
+      </a>
+    ))}
+  </div>
+
+</section>
